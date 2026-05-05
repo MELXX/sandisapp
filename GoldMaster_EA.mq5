@@ -7,6 +7,7 @@
 #property link      ""
 #property version   "2.00" // Updated to Assistant Version
 #property indicator_chart_window
+#include <Trade\Trade.mqh>
 
 //--- Input parameters
 //--- Risk & Signals
@@ -28,6 +29,7 @@ input int    InpEndMinute = 0;              // Session End Minute
 //--- Globals
 double lastSuggestedLot = 0.0;
 double lastLiquidationPrice = 0.0;
+CTrade trade;
 
 //+------------------------------------------------------------------+
 //| Expert initialization function                                   |
@@ -233,6 +235,7 @@ void OnTick()
             double tp = entryPrice + (InpTakeProfitPips * 10 * point);
             
             DrawSignal("BUY", currentBarTime, entryPrice, sl, tp);
+            trade.Buy(lastSuggestedLot, _Symbol, ask, sl, tp, "GoldMaster Scalping");
             
             if(InpSendPush) SendNotification("GoldMaster BUY Signal on XAUUSD. Suggested Lot: " + DoubleToString(lastSuggestedLot, 2));
            }
@@ -247,6 +250,7 @@ void OnTick()
             double tp = entryPrice - (InpTakeProfitPips * 10 * point);
             
             DrawSignal("SELL", currentBarTime, entryPrice, sl, tp);
+            trade.Sell(lastSuggestedLot, _Symbol, bid, sl, tp, "GoldMaster Scalping");
             
             if(InpSendPush) SendNotification("GoldMaster SELL Signal on XAUUSD. Suggested Lot: " + DoubleToString(lastSuggestedLot, 2));
            }
